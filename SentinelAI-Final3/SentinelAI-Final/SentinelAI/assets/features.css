@@ -1,0 +1,50 @@
+/* Styles for Threat Intelligence and Explain & Test */
+.sev { display: inline-block; padding: .16rem .6rem; border-radius: 99px; font-size: .74rem; font-weight: 700; }
+.sev-critical { background: rgba(244, 63, 94, .16); color: #fb7185; border: 1px solid rgba(244, 63, 94, .4); }
+.sev-high { background: rgba(249, 115, 22, .15); color: #fb923c; border: 1px solid rgba(249, 115, 22, .4); }
+.sev-medium { background: rgba(245, 158, 11, .14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, .4); }
+.sev-low { background: rgba(56, 189, 248, .13); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, .35); }
+.card.tall { min-height: 250px; }
+.dt.compact th, .dt.compact td { padding: .6rem .7rem; font-size: .82rem; }
+
+.lvl .lvl-name { font-size: 2.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: .4rem; }
+.lvl .lvl-score { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: .3rem; }
+.lvl .lvl-score span { color: var(--muted); font-weight: 500; font-size: .9rem; }
+.lvl-low { border-color: rgba(56, 189, 248, .45); } .lvl-low .lvl-name { color: #7dd3fc; }
+.lvl-moderate { border-color: rgba(245, 158, 11, .45); } .lvl-moderate .lvl-name { color: #fbbf24; }
+.lvl-high { border-color: rgba(249, 115, 22, .5); } .lvl-high .lvl-name { color: #fb923c; }
+.lvl-critical { border-color: rgba(244, 63, 94, .55); background: linear-gradient(180deg, #2a0f24, #150a1f); } .lvl-critical .lvl-name { color: #fb7185; }
+
+/* explainability */
+.gauge { width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto; }
+.verdict { display: grid; grid-template-columns: 230px 1fr; gap: 1.6rem; align-items: center; }
+.verdict dl { display: grid; grid-template-columns: 130px 1fr; gap: .45rem 1rem; margin: 0; font-size: .9rem; }
+.verdict dt { color: var(--muted); } .verdict dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.headline { margin: 1rem 0 0; padding: .8rem 1rem; border-radius: 10px; background: rgba(47, 107, 255, .1); border: 1px solid rgba(47, 107, 255, .3); color: #c9d8ff; font-size: .9rem; line-height: 1.55; }
+.cb-head { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); margin: 0 4.5rem 0 250px; }
+.cb-head b.pos, .cb-pts.pos { color: var(--red-soft); } .cb-head b.neg, .cb-pts.neg { color: var(--green-soft); }
+.cb-row { display: grid; grid-template-columns: 238px 1fr 64px; gap: 12px; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line-soft); }
+.cb-row:last-child { border-bottom: 0; }
+.cb-name b { display: block; font-size: .86rem; font-weight: 600; }
+.cb-name span { font-size: .74rem; color: var(--muted); }
+.cb-name em { font-style: normal; color: #6f7ea8; }
+.cb-bar { position: relative; height: 12px; border-radius: 99px; background: #10224f; }
+.cb-bar i { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #3a4f8c; }
+.cb-bar b { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+.cb-bar b.pos { background: linear-gradient(90deg, #fb7185, #f43f5e); } .cb-bar b.neg { background: linear-gradient(270deg, #34d399, #10b981); }
+.cb-pts { text-align: right; font-weight: 700; font-size: .84rem; font-variant-numeric: tabular-nums; }
+
+/* tabs */
+[data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid var(--line); }
+[data-baseweb="tab"] { background: transparent !important; color: var(--muted) !important; font-weight: 600; padding: .6rem 1.1rem; border-radius: 10px 10px 0 0; }
+[data-baseweb="tab"][aria-selected="true"] { color: #fff !important; }
+[data-baseweb="tab-highlight"] { background: var(--blue) !important; height: 3px !important; }
+[data-baseweb="tab-border"] { display: none; }
+[data-testid="stNumberInput"] input { background: var(--card); color: var(--text); border-radius: 10px; }
+[data-testid="stNumberInput"] > div > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+[data-testid="stWidgetLabel"] p { font-size: .8rem; color: var(--muted); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .verdict { grid-template-columns: 1fr; }
+  .cb-row { grid-template-columns: 1fr 60px; } .cb-bar { grid-column: 1 / -1; order: 3; } .cb-head { margin: 0; }
+}
